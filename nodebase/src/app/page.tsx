@@ -1,8 +1,11 @@
-const Page = () => {
+import prisma from "@/lib/db";
+import { json } from "stream/consumers";
+
+const Page = async () => {
+  const users = await prisma.user.findMany();
   return (
-    <div className="text-red-500">
-      <h1>Welcome to the Page</h1>
-      <p>This is a sample page component.</p>
+    <div className="min-h-screen min-w-screen flex items-center justify-center">
+      {JSON.stringify(users)}
     </div>
   );
 }
